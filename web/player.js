@@ -43,6 +43,7 @@ function layout() {
 addEventListener('resize', layout); document.addEventListener('fullscreenchange', layout); layout();
 const sync = () => { $('pp').textContent = playing ? 'Pause' : 'Play'; };
 async function play() {
+  if (!ready) return;
   if (!started) { started = true; $('go').remove(); await initAudio().catch(console.error); }
   if (tBase >= DUR - 0.05) await seek(0);
   playing = true; wall0 = now(); if (cp) { cp.unpause(); ac.resume(); } sync();
@@ -72,5 +73,10 @@ function loop() {
   if (playing) draw(t);
   requestAnimationFrame(loop);
 }
-$('go').textContent = 'Click or press Space to start (sound on)'; window.tz13 = { seek, play, pause, cur, mod: () => modIdx, playing: () => playing };
+window.tz13 = { seek, play, pause, cur, mod: () => modIdx, playing: () => playing };
+// preload every effect (import + init) and both modules before playback can start, so nothing loads while the demo runs
+let ready = false, nl = 0; const NL = FX.length + 2, step = () => { $('go').textContent = 'Loading ' + (++nl) + '/' + NL + '...'; };
+$('go').textContent = 'Loading 0/' + NL + '...';
+Promise.all([...FX.map(e => load(e.i).then(step)), ...[0, 1].map(k => fetch(k ? 'assets/PILIPS.S3M' : 'assets/AUMAX.S3M').then(r => r.arrayBuffer()).then(b => { bufs[k] = b; step(); }))])
+  .then(() => { ready = true; window.tz13.ready = true; $('go').textContent = 'Click or press Space to start (sound on)'; });
 draw(0); loop();
