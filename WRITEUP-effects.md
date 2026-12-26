@@ -45,7 +45,7 @@ Each scene function loops until the S3M position `(order [0x231f84], row [0x231f
 (Scene numbers are the port's `web/fx/fxNN.js`. Scene 7 ends at AUMAX (34,16) = 228.33 s: the original then stops AUMAX, loads PILIPS and runs the ending for 28.33 s.)
 
 Frame cost seen in the Unicorn harness (20 ns per instruction, about a 50 MIPS machine; the harness clock runs at 70.4 ticks per virtual second, an artefact of its PIT model; the real tick is the 70.086 Hz vsync): scene 1 6.8 ticks/frame, 2 6.0, 3 7.7, 4 5.5, 5 6.4, 6 2.3, 7 6.5, ending 2.7.
-`README.md` explains why the player uses K = 2, 2, 1, 1 ticks per frame for scenes 4, 5, 6 and the ending.
+`README.md` explains at what rate scenes 4, 5, 6 and the ending ran, and why the player draws them at every 70 Hz tick.
 
 **Music/clock caveat.** In the harness `tmrSyncScreen` fails, MIDAS falls back to 70.00 Hz and the oracle's "tick n" is `70 t + 8.75` per nominal music second (its virtual clock ticks at 70.39 Hz, so its music looks 0.56 % fast; that figure comes from a harness PIT-model bug, not from the original). On real hardware the sync succeeds and the tick follows the vsync. The player uses nominal music time and `n = 7 + 70.086 t`; the offset is arbitrary (it is the load time on a real machine).
 
@@ -165,7 +165,7 @@ The classic **height-map landscape painter** (the "voxel routine", which the NFO
   distance row; the height map selects a **division table** entry `(0x640 + 0x20 row) / c` = the screen row up to which this sample's texel is painted (from the bottom up, never over an already-painted pixel).
 * The mesh object (updated after the render) is drawn over it with the usual engine.
 
-**Exact** given the original's frame history (341 of 341 frames); the port replays from the scene start with K = 2 ticks per frame, which is an assumption (README, Cadence).
+**Exact** given the original's frame history (341 of 341 frames); the port replays from the scene start with a frame per 70 Hz tick and half the original's camera step per frame, which keeps the flight speed estimated for a 1997 PC (README, Cadence).
 
 ![landscape + mesh](figures/s4_landscape_mesh.png)
 
@@ -175,8 +175,7 @@ The points are a **simulation**: start positions from 5 `rand()` calls each (Wat
 velocity 0; then **per elapsed timer tick** `v += (target - p) >> 9`, `p += v` (a spring towards the attractor, integer and truncating). The camera orbits `(-cos[4n-0x400]/32, 0, sin[4n-0x400]/32)`.
 The simulation steps once per *elapsed tick* between two reads of the timer, so a slow machine takes bigger steps per frame and the positions depend on the history, not on `n` alone.
 
-**Exact** (440 of 440 frames) when fed the original's steps per frame (`re/m5.json`, read from the original's object table by `re/dump5.py`: every consecutive pair of tables is reproduced exactly by `m` repeated steps, m = 5..9). The player's cadence is an assumption
-(K = 2 ticks per frame).
+**Exact** (440 of 440 frames) when fed the original's steps per frame (`re/m5.json`, read from the original's object table by `re/dump5.py`: every consecutive pair of tables is reproduced exactly by `m` repeated steps, m = 5..9). The player draws a frame per 70 Hz tick.
 
 ![swarm](figures/s5_swarm_b.png)
 
@@ -231,6 +230,6 @@ The 7 meshes live in the data object (`0x203838..0x22e9b8`, pointer table `0x260
 * **Exact** (0 differing pixels against the Unicorn run of the original): logo 1727/1727; scene 1 402/402; scene 2 311/311; scene 3 241/241; scene 4 341/341; scene 5 440/440; scene 6 914/914; scene 7 268/268; ending 726/726; the palette given the fade level the original had.
 * **Exact per tick, not per music time**: the checkers search, for each oracle frame, the tick(s) the original read. That the *player* shows those frames at the right *music time* is the fitted part.
 * **Approximated**: (1) the fade/flash level over time (`fade.js`, sections 2 and 7 of README: 98 % of timer records within one tick); (2) the mapping music time -> tick (`n = 7 + 70.086 t`, arbitrary offset);
-  (3) the frame cadence of scenes 4, 5, 6 and the ending (K = 2, 2, 1, 1 ticks per frame, an assumption about a 1997 Pentium), which changes the exact landscape position and the exact particle positions you see, not the look;
+  (3) the frame cadence of scenes 4, 5, 6 and the ending (the player: every 70 Hz tick; scene 4's flight speed is an assumption about a 1997 Pentium), which changes the exact landscape position and the exact particle positions you see, not the look;
   (4) the original's frame rate for scenes 1, 2, 3, 7 (the player draws at the display refresh).
 * Scene boundaries are the exact `(order,row)` the original waits for, converted to seconds with the constant S3M tempo.

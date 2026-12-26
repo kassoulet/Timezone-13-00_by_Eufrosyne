@@ -33,12 +33,14 @@ Oracle (`re/m5.json` for scene 5, the frame records of the Unicorn run for the r
 
 | scene | harness ticks/frame (mean, min..max) | harness fps | player K |
 |---|---|---|---|
-| 4 landscape + mesh | 5.5 (3..7) | 12.9 | 2 |
-| 5 swarm | 6.4 (5..9) | 11.1 | 2 |
+| 4 landscape + mesh | 5.5 (3..7) | 12.9 | 1 (camera step halved, see below) |
+| 5 swarm | 6.4 (5..9) | 11.1 | 1 |
 | 6 landscape rotated | 2.3 (2..3) | 30.7 | 1 |
 | ending | 2.7 (2..3) | 25.7 | 1 |
 
 The 1997 target was a Pentium (133-200) and the author tuned the per-frame steps for it. Evidence: the camera step of scene 4 is 2*sin per frame but 1*sin in scene 6, and the harness frame costs are in ratio 5.5 : 2.3 (about 2.4), i.e. both flights have about the same speed per second at the author's frame rates. Taking a machine about 2.5x faster than the harness gives about 2.2 ticks/frame for scene 4, 2.5 for scene 5, 0.9 for scene 6 and 1.1 for the ending, hence K = 2, 2, 1, 1 (scene 5 integrates per elapsed tick, so its K only changes the attractor sampling; 2 keeps it at 35 fps). The harness cadence itself would show a scene 6 flight 2.3x slower than K=1. Seeking stays repeatable: state is replayed from the scene start (K fixed), the uitest checks it.
+
+**Since 2026-12-26 the player draws every scene at the native 70 Hz refresh (K = 1).** The camera of scene 4 moves a fixed step per frame, so its speed depended on the PC: at 70 frames/s the original's step would fly twice as fast as the 35 frames/s estimated above. The player keeps the estimated speed by moving 1 unit per tick instead of 2 per frame: our choice, not the original's arithmetic (that one is `update(n)` with its default step, which the checker uses). The camera stays within 1 unit of the former player's path at the five times compared. In scene 5 the attractor is now sampled at every tick, so single particles take other paths than before (the original's paths depended on the PC as well).
 
 Cross-check with the real EXE (DOSBox-X, headless, timed screenshots): attempted, inconclusive. The EXE runs and draws, but with several instances in parallel the emulated time drifted from wall time (fixed cycles slower than real time, differently per setting), so screenshot times gave no tick reference, and the screenshot-to-port matcher was not validated. The cadence K and the tick-to-music offset remain assumptions; details and a retry plan in `re/NOTES.md` (scripts in `re/dbx/`).
 

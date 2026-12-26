@@ -7,6 +7,9 @@
   <title>Time Zone +13:00 (Eufrosyne, Juhla IVb 1997) - effects, art and
 timing</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -274,8 +277,9 @@ PILIPS and runs the ending for 28.33 s.)</p>
 a 50 MIPS machine; the harness clock runs at 70.4 ticks per virtual
 second, an artefact of its PIT model; the real tick is the 70.086 Hz
 vsync): scene 1 6.8 ticks/frame, 2 6.0, 3 7.7, 4 5.5, 5 6.4, 6 2.3, 7
-6.5, ending 2.7. <code>README.md</code> explains why the player uses K =
-2, 2, 1, 1 ticks per frame for scenes 4, 5, 6 and the ending.</p>
+6.5, ending 2.7. <code>README.md</code> explains at what rate scenes 4,
+5, 6 and the ending ran, and why the player draws them at every 70 Hz
+tick.</p>
 <p><strong>Music/clock caveat.</strong> In the harness
 <code>tmrSyncScreen</code> fails, MIDAS falls back to 70.00 Hz and the
 oracle's "tick n" is <code>70 t + 8.75</code> per nominal music second
@@ -614,8 +618,9 @@ never over an already-painted pixel).</li>
 usual engine.</li>
 </ul>
 <p><strong>Exact</strong> given the original's frame history (341 of 341
-frames); the port replays from the scene start with K = 2 ticks per
-frame, which is an assumption (README, Cadence).</p>
+frames); the port replays from the scene start with a frame per 70 Hz
+tick and half the original's camera step per frame, which keeps the
+flight speed estimated for a 1997 PC (README, Cadence).</p>
 <p><img src="figures/s4_landscape_mesh.png"
 alt="landscape + mesh" /></p>
 <h3 id="scene-5---the-swarm-0x102650-13333-17333-s">Scene 5 - the swarm
@@ -641,8 +646,7 @@ the history, not on <code>n</code> alone.</p>
 steps per frame (<code>re/m5.json</code>, read from the original's
 object table by <code>re/dump5.py</code>: every consecutive pair of
 tables is reproduced exactly by <code>m</code> repeated steps, m =
-5..9). The player's cadence is an assumption (K = 2 ticks per
-frame).</p>
+5..9). The player draws a frame per 70 Hz tick.</p>
 <p><img src="figures/s5_swarm_b.png" alt="swarm" /></p>
 <h3 id="scene-6---rotated-landscape-0x108530-17333-20333-s">Scene 6 -
 rotated landscape (<code>0x108530</code>, 173.33-203.33 s)</h3>
@@ -790,11 +794,11 @@ the fitted part.</li>
 (<code>fade.js</code>, sections 2 and 7 of README: 98 % of timer records
 within one tick); (2) the mapping music time -&gt; tick
 (<code>n = 7 + 70.086 t</code>, arbitrary offset); (3) the frame cadence
-of scenes 4, 5, 6 and the ending (K = 2, 2, 1, 1 ticks per frame, an
-assumption about a 1997 Pentium), which changes the exact landscape
-position and the exact particle positions you see, not the look; (4) the
-original's frame rate for scenes 1, 2, 3, 7 (the player draws at the
-display refresh).</li>
+of scenes 4, 5, 6 and the ending (the player: every 70 Hz tick; scene
+4's flight speed is an assumption about a 1997 Pentium), which changes
+the exact landscape position and the exact particle positions you see,
+not the look; (4) the original's frame rate for scenes 1, 2, 3, 7 (the
+player draws at the display refresh).</li>
 <li>Scene boundaries are the exact <code>(order,row)</code> the original
 waits for, converted to seconds with the constant S3M tempo.</li>
 </ul>

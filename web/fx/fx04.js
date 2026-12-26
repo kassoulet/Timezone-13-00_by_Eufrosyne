@@ -19,14 +19,14 @@ export const reset = () => { st = { esi: 0, B: 0, C: 0, n: null }; };
 reset();
 export const save = () => ({ ...st });
 export const restore = s => { st = { ...s }; };
-/** the end of a frame: object animation, heading and camera integration from the tick n */
-export function update(n) {
+/** the end of a frame: object animation, heading and camera integration from the tick n; the original moves the camera 2 units per frame */
+export function update(n, step = 2) {
   const s = k => SIN[k & 0xfff];
   st.n = n;
   let e = tr(s(4 * n), 7) + tr(s(7 * n), 8) + 0x280;
   e = ((e % 0x500) + 0x500) % 0x500;
   const a = Math.trunc((e << 12) / 0x500);
-  st.esi = e; st.B = (st.B - 2 * SIN[a]) | 0; st.C = (st.C + 2 * COS[a]) | 0;
+  st.esi = e; st.B = (st.B - step * SIN[a]) | 0; st.C = (st.C + step * COS[a]) | 0;
 }
 export function draw4(fb) {
   buf.fill(0); paint4(buf, tex, hmap, st.esi, st.B, st.C); resetList();
@@ -37,13 +37,14 @@ export function draw4(fb) {
   for (let i = 0; i < 64000; i++) if (ov[i]) buf[i] = ov[i] + 0xc0;
   fb.set(buf);
 }
-// player: one frame per K ticks counted from the scene start (the DOS frame rate is machine dependent, see README); the state is replayed from the scene start, so seeking is repeatable
-const K = 2, f0 = Math.floor(Math.floor(7 + TICK * FX[4].t0) / K);
+// player: a frame at every tick, the native 70 Hz refresh. The original's camera moves a fixed 2 units per frame, so its speed depended on the PC; the player holds the
+// speed of 35 frames per second (README, Cadence) with 1 unit per tick, our choice. The state is replayed from the scene start, so seeking is repeatable
+const K = 1, STEP = 1, f0 = Math.floor(Math.floor(7 + TICK * FX[4].t0) / K);
 let last = -1;
 export function render(t, ctx) {
   const f = Math.floor(Math.floor(7 + TICK * t) / K);
   if (last < 0 || f < last) { reset(); last = f0; }
-  for (; last < f; last++) update(last * K);   // frame f shows the state after the updates that ended frames f0..f-1
+  for (; last < f; last++) update(last * K, STEP);   // frame f shows the state after the updates that ended frames f0..f-1
   draw4(ctx.fb); dac(pal, level(1, t), ctx.pal);
 }
 export const palette = () => pal;

@@ -44,7 +44,7 @@ export function frame(n, nPhys, fb, nSave = nPhys) {
   fb.fill(0);
   for (let i = 0x1400; i < 0xe600; i++) fb[i] = (buf[i - 1] + buf[i + 1] + buf[i - 320] + buf[i + 320]) >> 2;
 }
-const K = 2, g0 = Math.floor(Math.floor(7 + TICK * FX[5].t0) / K) * K;   // frames every K ticks from the scene start (the DOS frame rate is machine dependent); replayed on seeks
+const K = 1, g0 = Math.floor(Math.floor(7 + TICK * FX[5].t0) / K) * K;   // a frame every K ticks from the scene start: 1 = the native 70 Hz refresh (a slower PC drew fewer); the swarm moves per tick; replayed on seeks
 export function render(t, ctx) {
   const g = Math.floor(Math.floor(7 + TICK * t) / K) * K;
   if (simN < 0 || g < simN) reset(g0);
