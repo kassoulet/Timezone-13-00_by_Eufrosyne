@@ -115,3 +115,8 @@ Port change: `web/fx/fade.js` TICK 1193182/16951 (70.39) -> 70.086 for all scene
 - In an uninterrupted render the module's rows stay within one 2.7 ms block of libopenmpt's row table, so there is no drift to correct.
 
 x87 control word (audit of 2026-12-27): right. The program's own start-up sets 0x127f (53 bits, to nearest) and the reference has it, because the harness boots from the entry point. Seen in a run cut off after four minutes of computing, not over the whole demo.
+
+## Timetable against libopenmpt (2026-12-27)
+- `re/s3mtime.py` (exact tempo, also in web/timetable.js and web/fx/fade.js) against a rendering: all 2176 rows of AUMAX and 320 of PILIPS in the same order, drift +91.2 and +13.9 ms at the end (tick 833 samples at 48 kHz instead of 833.33; at 44.1 kHz 765 instead of 765.6, +0.19 s at 226 s).
+- Corrected in the player only: clock in module seconds, picture time = that / SPEED. `tools/rowtest.mjs` 0.63 ms, `tools/musictest.mjs` 0.2 to 4.1 ms.
+- The remark above that the rows stay within a block of libopenmpt's own table is right but says nothing about this timetable.

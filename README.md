@@ -68,6 +68,10 @@ libopenmpt goes to the next row when it is sent to a time, so after a jump the m
 
 Measured with `node tools/musictest.mjs` (headless, muted): the samples the player really puts out are recorded in the page, found again in an uninterrupted rendering of the module, and compared with the picture's time at every refresh; one run each. It fails on the old player (`WEB=DIR` serves another copy). The pictures at the 9 jump times are the same as before (`--pictures`). Not checked: the delay of the sound card and the screen, 44.1 kHz, Chrome, the sound by ear.
 
+**The picture fell behind the music until 2026-12-27**, evenly, by 91 ms at the end of AUMAX. The timetable counts rows at their exact tempo, libopenmpt rounds a tick down to whole samples (833 instead of 833.33 at 48 kHz). The table above could not show it: it compares seconds, not rows. The player's clock now runs in the module's seconds and the picture's time is that divided by `SPEED` (`web/timetable.js`); the AudioContext is made with 48 kHz, because the rounding depends on the rate. `node tools/rowtest.mjs` compares every row of both modules (2176 and 320) with the page's libopenmpt: 0.63 ms at most. The pictures are the same. `tools/musictest.mjs` on this version: 0.2 to 4.1 ms after 9 jumps.
+
+AUMAX's order 34 names a pattern the file does not hold. The original plays 64 empty rows and leaves scene 7 at row 16; libopenmpt stops at 226.58 s, so the last 1.7 s before PILIPS are silent here, where the original lets the fading notes end. Not corrected.
+
 The jumps cover both modules. Where AUMAX gives way to PILIPS (3:48), the second module is put at the picture's time in the same way. After the jumps to 47.7 and 80.05 s only 0.41 to 0.46 of the sound is like the uninterrupted rendering (libopenmpt does not bring back long notes begun before the place it jumps to, or so it seems; not looked into); the position found is still clear. New pictures per second in Firefox at 60 refreshes per second: 60.0 before, 60.0 now. The table is one run; earlier ones the same day, with other programs running, had a largest value of +5.6, +2.6 and +5.9 ms.
 
 ## Write-ups on the site
