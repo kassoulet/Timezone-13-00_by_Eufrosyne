@@ -113,3 +113,5 @@ Port change: `web/fx/fade.js` TICK 1193182/16951 (70.39) -> 70.086 for all scene
 - Before: module sent with set_position_seconds (lands on the next row), the player only corrected more than 250 ms. Old/new, music minus picture in ms: start -109.8 / +2.8, 9 jumps +2.5 to +89.0 / 0.0 to +4.0, after a pause +36.0 / +1.8, after 20 s +97.1 / +2.1 (`node tools/musictest.mjs`).
 - Now `web/playclock.js`: the audio clock smoothed (Firefox moves it in 10.7/21.3 ms steps; the first readings are averaged, a new context's clock is waited for), module placed by `setPosAt {pos, at}`, placed again if it is ever more than 30 ms off.
 - In an uninterrupted render the module's rows stay within one 2.7 ms block of libopenmpt's row table, so there is no drift to correct.
+
+x87 control word (audit of 2026-12-27): right. The program's own start-up sets 0x127f (53 bits, to nearest) and the reference has it, because the harness boots from the entry point. Seen in a run cut off after four minutes of computing, not over the whole demo.
