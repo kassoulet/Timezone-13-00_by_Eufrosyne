@@ -57,7 +57,7 @@ libopenmpt goes to the next row when it is sent to a time, so after a jump the m
 
 Measured with `node tools/musictest.mjs` (headless, muted): the samples the player really puts out are recorded in the page, found again in an uninterrupted rendering of the module, and compared with the picture's time at every refresh; one run each. It fails on the old player (`WEB=DIR` serves another copy). The pictures at the 9 jump times are the same as before (`--pictures`). Not checked: the delay of the sound card and the screen, 44.1 kHz, Chrome, the sound by ear.
 
-The jumps cover both modules. Where AUMAX gives way to PILIPS (3:48), the second module is put at the picture's time in the same way. After the jumps to 47.7 and 80.05 s only 0.41 to 0.46 of the sound is like the uninterrupted rendering (libopenmpt does not bring back long notes begun before the place it jumps to, or so it seems; not looked into); the position found is still clear. New pictures per second in Firefox at 60 refreshes per second: 60.0 before, 60.0 now.
+The jumps cover both modules. Where AUMAX gives way to PILIPS (3:48), the second module is put at the picture's time in the same way. After the jumps to 47.7 and 80.05 s only 0.41 to 0.46 of the sound is like the uninterrupted rendering (libopenmpt does not bring back long notes begun before the place it jumps to, or so it seems; not looked into); the position found is still clear. New pictures per second in Firefox at 60 refreshes per second: 60.0 before, 60.0 now. The table is one run; earlier ones the same day, with other programs running, had a largest value of +5.6, +2.6 and +5.9 ms.
 
 ## Write-ups on the site
 
