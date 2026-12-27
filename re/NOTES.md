@@ -108,3 +108,8 @@ Port change: `web/fx/fade.js` TICK 1193182/16951 (70.39) -> 70.086 for all scene
 - User decision: ports draw at the original's native refresh rate. Scenes 4 and 5: K 2 -> 1. Scene 4's camera moves 1 unit per tick instead of 2 per frame (`update(n, step)`), so the flight keeps its speed: camera within 1 unit of the old player at five times over the scene (path length several hundred units).
 - Scene 5: attractor sampled per tick instead of every second tick; single particles end up elsewhere (difference up to 1914 at 20 s, 3228 at 39 s, coordinates up to about 2000), as they would have on another PC.
 - Pictures that change per second in node: scene 4 56 -> 70, scene 5 55 -> 70 (before, the fade level changed some pictures between frames). Seeking twice gives the same picture. The oracle checkers were not rerun: the code they call is unchanged at its defaults.
+
+## Music where the picture is (2026-12-27)
+- Before: module sent with set_position_seconds (lands on the next row), the player only corrected more than 250 ms. Old/new, music minus picture in ms: start -109.8 / +2.8, 9 jumps +2.5 to +89.0 / 0.0 to +4.0, after a pause +36.0 / +1.8, after 20 s +97.1 / +2.1 (`node tools/musictest.mjs`).
+- Now `web/playclock.js`: the audio clock smoothed (Firefox moves it in 10.7/21.3 ms steps; the first readings are averaged, a new context's clock is waited for), module placed by `setPosAt {pos, at}`, placed again if it is ever more than 30 ms off.
+- In an uninterrupted render the module's rows stay within one 2.7 ms block of libopenmpt's row table, so there is no drift to correct.

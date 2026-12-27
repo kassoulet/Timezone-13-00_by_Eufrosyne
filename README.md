@@ -44,6 +44,21 @@ The 1997 target was a Pentium (133-200) and the author tuned the per-frame steps
 
 Cross-check with the real EXE (DOSBox-X, headless, timed screenshots): attempted, inconclusive. The EXE runs and draws, but with several instances in parallel the emulated time drifted from wall time (fixed cycles slower than real time, differently per setting), so screenshot times gave no tick reference, and the screenshot-to-port matcher was not validated. The cadence K and the tick-to-music offset remain assumptions; details and a retry plan in `re/NOTES.md` (scripts in `re/dbx/`).
 
+## Music and picture
+
+libopenmpt goes to the next row when it is sent to a time, so after a jump the music was ahead of the picture by up to a row, and the player only corrected more than 250 ms. Now the picture's time comes from the audio clock without its steps (`web/playclock.js`), and the module starts at the picture's time to the sample (`setPosAt`, added to `web/vendor/chiptune3.worklet.js`).
+
+| music minus picture, ms (Firefox, 48 kHz, 2026-12-27) | before | now |
+|---|---|---|
+| played from the start | -109.8 | +2.8 |
+| after 9 jumps | +2.5 to +89.0 | 0.0 to +4.0 |
+| after a pause | +36.0 | +1.8 |
+| after 20 s of playing | +97.1 | +2.1 |
+
+Measured with `node tools/musictest.mjs` (headless, muted): the samples the player really puts out are recorded in the page, found again in an uninterrupted rendering of the module, and compared with the picture's time at every refresh; one run each. It fails on the old player (`WEB=DIR` serves another copy). The pictures at the 9 jump times are the same as before (`--pictures`). Not checked: the delay of the sound card and the screen, 44.1 kHz, Chrome, the sound by ear.
+
+The jumps cover both modules. Where AUMAX gives way to PILIPS (3:48), the second module is put at the picture's time in the same way. After the jumps to 47.7 and 80.05 s only 0.41 to 0.46 of the sound is like the uninterrupted rendering (libopenmpt does not bring back long notes begun before the place it jumps to, or so it seems; not looked into); the position found is still clear. New pictures per second in Firefox at 60 refreshes per second: 60.0 before, 60.0 now.
+
 ## Write-ups on the site
 
 `../tools/mkwriteups.sh . web` regenerates `web/writeups/` from `WRITEUP-*.md`.
