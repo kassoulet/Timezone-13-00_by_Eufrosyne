@@ -1,5 +1,16 @@
 # TZ13 - Time Zone +13:00 (Euphrosyne, Juhla IVb 1997) - web port, work in progress
 
+<!-- screenshots -->
+<p align="center">
+<a href="https://kassoulet.github.io/Timezone-13-00_by_Eufrosyne/"><img src="figures/screenshots/1.webp" width="24%" alt="Screenshot 1 of the web port"></a>
+<a href="https://kassoulet.github.io/Timezone-13-00_by_Eufrosyne/"><img src="figures/screenshots/2.webp" width="24%" alt="Screenshot 2 of the web port"></a>
+<a href="https://kassoulet.github.io/Timezone-13-00_by_Eufrosyne/"><img src="figures/screenshots/3.webp" width="24%" alt="Screenshot 3 of the web port"></a>
+<a href="https://kassoulet.github.io/Timezone-13-00_by_Eufrosyne/"><img src="figures/screenshots/4.webp" width="24%" alt="Screenshot 4 of the web port"></a>
+</p>
+
+Pictures of the web port. [Play it in the browser](https://kassoulet.github.io/Timezone-13-00_by_Eufrosyne/).
+<!-- /screenshots -->
+
 Original: `TZ1300.EXE` (DOS, PMODE/W, MIDAS), `TZ1300.DAT`, `AUMAX.S3M`, `PILIPS.S3M`; left untouched. Port: `web/` (ES modules, no build). Run: `cd web && python3 -m http.server 8000`.
 Shown 4:3 (original is 320x200 on a 4:3 screen). Player has pause, seek, scene buttons; music via libopenmpt, AUMAX then PILIPS (module swapped at 3:48).
 Reverse-engineering log: `re/NOTES.md`.
