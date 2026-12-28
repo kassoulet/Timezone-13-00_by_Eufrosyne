@@ -1,4 +1,4 @@
-# TZ13 - Time Zone +13:00 (Euphrosyne, Juhla IVb 1997) - web port, work in progress
+# TZ13 - Time Zone +13:00 (Euphrosyne, Juhla IVb 1997) - web port
 
 <!-- screenshots -->
 <p align="center">
